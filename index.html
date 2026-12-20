@@ -11,9 +11,9 @@
     <p>연승: <span id="streak">0</span></p>
     <div>현재 카드: <span id="cur_card">♠7</span></div>
     <div>다음 카드: <span id="next_card">?</span></div>
-    <p>결과: <span id="result">-</span></p>
-    <button id="highbtn" onclick="getCard()">HIGH</button>
-    <button id="lowbtn" onclick="getCard()">LOW</button>
+    <p id="result">결과: </p>
+    <button id="highbtn" onclick="guessCard('high')">HIGH</button>
+    <button id="lowbtn" onclick="guessCard('low')">LOW</button>
     <button id="cashout" onclick="cashOut()">CASH OUT</button>
     <script src="script.js"></script>
   </body>
