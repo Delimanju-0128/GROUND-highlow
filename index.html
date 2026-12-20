@@ -9,11 +9,12 @@
     <p>판돈: <span id="money">100</span></p>
     <p>금고: <span id="vault">0</span></p>
     <p>연승: <span id="streak">0</span></p>
-    <div id="card">7</div>
+    <div>현재 카드: <span id="cur_card">♠7</span></div>
+    <div>다음 카드: <span id="next_card">?</span></div>
     <p>결과: <span id="result">-</span></p>
-    <button id="highbtn">HIGH</button>
-    <button id="lowbtn">LOW</button>
-    <button id="cashout">CASH OUT</button>
+    <button id="highbtn" onclick="getCard()">HIGH</button>
+    <button id="lowbtn" onclick="getCard()">LOW</button>
+    <button id="cashout" onclick="cashOut()">CASH OUT</button>
     <script src="script.js"></script>
   </body>
 </html>
