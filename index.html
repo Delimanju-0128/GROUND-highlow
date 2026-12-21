@@ -6,15 +6,17 @@
   </head>
   <body>
     <p>time: <span id="time">30.00</span></p>
-    <p>판돈: <span id="money">100</span></p>
+    <p>판돈: <span id="pot">100</span></p>
     <p>금고: <span id="vault">0</span></p>
     <p>연승: <span id="streak">0</span></p>
+    <p>배율: <span id="multiplier">1</span></p>
     <div>현재 카드: <span id="cur_card">♠7</span></div>
     <div>다음 카드: <span id="next_card">?</span></div>
     <p id="result">결과: </p>
     <button id="highbtn" onclick="guessCard('high')">HIGH</button>
     <button id="lowbtn" onclick="guessCard('low')">LOW</button>
-    <button id="cashout" onclick="cashOut()">CASH OUT</button>
+    <button id="cashoutbtn" onclick="cashOut()">CASH OUT</button>
+    <script src="calc.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

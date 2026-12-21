@@ -1,11 +1,33 @@
 const BASE = 100;
-let money = BASE;
+let pot = BASE;
 let vault = 0;
 let streak = 0;
 let cur_card = { value: 7, pattern: "♠" };
 
 const numbers = ["", "", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
 const pattern = ["♠", "♥", "♦", "♣"];
+const multiplier = [1, 1.5, 2, 3, 5, 10];
+let multi = 1;
+
+const highbtn = document.getElementById("highbtn");
+const lowbtn = document.getElementById("lowbtn");
+const cashoutbtn = document.getElementById("cashoutbtn");
+
+if (streak === 0) {
+    cashoutbtn.disabled = true;
+}
+else {
+    cashoutbtn.disabled = false;
+}
+
+if (streak <= 5) {
+    let multi = multiplier[streak];
+    document.getElementById("multiplier").textContent = multi;
+}
+else if (streak > 5) {
+    let multi = multiplier[M(streak)];
+    document.getElementById("multiplier").textContent = multi;
+}
 
 function guessCard(choice) {
     const next_cardvalue = Math.floor(Math.random() * 13) + 2;
@@ -15,7 +37,7 @@ function guessCard(choice) {
 
     if ((choice === "high" && cur_card.value < next_card.value) || (choice === "low" && cur_card.value > next_card.value)) {
         document.getElementById("result").textContent = "결과: " + "CORRECT";
-        streak = streak + 1;
+        streak = streak++;
     }
     else if (cur_card.value === next_card.value) {
         document.getElementById("result").textContent = "결과: " + "PUSH";
@@ -24,21 +46,29 @@ function guessCard(choice) {
     else {
         document.getElementById("result").textContent = "결과: " + "FALSE";
         streak = 0;
-        money = BASE;
+        pot = BASE;
     }
     
     document.getElementById("streak").textContent = streak;
+    document.getElementById("pot").textContent = pot;
 
     highbtn.disabled = true;
     lowbtn.disabled = true;
 
     setTimeout(() => {
         cur_card = next_card;
-        document.getElementById("cur_card").textContent = cur_card.pattern + cur_card.number;
-        document.getElementById("next_card").textContent = "?";
-        document.getElementById("result").textContent = "결과: ";
+        setCard();
         highbtn.disabled = false;
         lowbtn.disabled = false;
     }, 700)
 
+}
+
+function cashOut() {
+    vault += pot - BASE;
+    document.getElementById("vault").textContent = vault;
+    pot = BASE;
+    document.getElementById("pot").textContent = pot;
+    streak = 0;
+    document.getElementById("streak").textContent = streak;
 }
