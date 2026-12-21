@@ -3,6 +3,22 @@ function printinfo() {
     document.getElementById("streak").textContent = streak;
     document.getElementById("pot").textContent = pot;
     document.getElementById("vault").textContent = vault;
+    
+    if (streak === 0) {
+        cashoutbtn.disabled = true;
+    }
+    else {
+        cashoutbtn.disabled = false;
+    }
+
+    if (streak <= 5) {
+        multi = multiplier[streak];
+        document.getElementById("multiplier").textContent = multi;
+    }
+    else if (streak > 5) {
+        multi = multiplier[M(streak)];
+        document.getElementById("multiplier").textContent = multi;
+    }
 }
 
 function setCard() {
