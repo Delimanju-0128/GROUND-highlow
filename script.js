@@ -14,9 +14,7 @@ const lowbtn = document.getElementById("lowbtn");
 const cashoutbtn = document.getElementById("cashoutbtn");
 
 function guessCard(choice) {
-    printinfo();
-    printnext_Card();
-
+    
     if ((choice === "high" && cur_card.value < next_card.value) || (choice === "low" && cur_card.value > next_card.value)) {
         document.getElementById("result").textContent = "결과: " + "CORRECT";
         streak++;
@@ -40,6 +38,8 @@ function guessCard(choice) {
         lowbtn.disabled = (cur_card.value === 2);
     }, 700)
 
+    printinfo();
+    printnext_Card();
 }
 
 function cashOut() {
