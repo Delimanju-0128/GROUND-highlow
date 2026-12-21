@@ -13,18 +13,32 @@ function guessCard(choice) {
     let next_card = { value: next_cardvalue, pattern: next_cardpattern, number: numbers[next_cardvalue] };
     document.getElementById("next_card").textContent = next_card.pattern + next_card.number;
 
-    if (choice === "high" && cur_card.value < next_card.value || choice === "low" && cur_card.value > next_card.value) {
+    if ((choice === "high" && cur_card.value < next_card.value) || (choice === "low" && cur_card.value > next_card.value)) {
         document.getElementById("result").textContent = "결과: " + "CORRECT";
-        return streak = streak + 1;
+        streak = streak + 1;
     }
     else if (cur_card.value === next_card.value) {
         document.getElementById("result").textContent = "결과: " + "PUSH";
-        return streak = streak;
+        streak = streak;
     }
     else {
         document.getElementById("result").textContent = "결과: " + "FALSE";
-        return streak = 0
+        streak = 0;
+        money = BASE;
     }
-
     
+    document.getElementById("streak").textContent = streak;
+
+    highbtn.disabled = true;
+    lowbtn.disabled = true;
+
+    setTimeout(() => {
+        cur_card = next_card;
+        document.getElementById("cur_card").textContent = cur_card.pattern + cur_card.number;
+        document.getElementById("next_card").textContent = "?";
+        document.getElementById("result").textContent = "결과: ";
+        highbtn.disabled = false;
+        lowbtn.disabled = false;
+    }, 700)
+
 }
