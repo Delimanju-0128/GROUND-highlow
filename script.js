@@ -14,9 +14,8 @@ const lowbtn = document.getElementById("lowbtn");
 const cashoutbtn = document.getElementById("cashoutbtn");
 
 function guessCard(choice) {
-    let next_cardvalue = Math.floor(Math.random() * 13) + 2;
-    let next_cardpattern = pattern[Math.floor(Math.random() * 4)];
-    let next_card = { value: next_cardvalue, pattern: next_cardpattern, number: numbers[next_cardvalue] };
+    printinfo();
+    printnext_Card();
 
     if ((choice === "high" && cur_card.value < next_card.value) || (choice === "low" && cur_card.value > next_card.value)) {
         document.getElementById("result").textContent = "결과: " + "CORRECT";
@@ -24,7 +23,6 @@ function guessCard(choice) {
     }
     else if (cur_card.value === next_card.value) {
         document.getElementById("result").textContent = "결과: " + "PUSH";
-        streak = streak;
     }
     else {
         document.getElementById("result").textContent = "결과: " + "FALSE";
@@ -35,13 +33,11 @@ function guessCard(choice) {
     highbtn.disabled = true;
     lowbtn.disabled = true;
 
-    printinfo();
-
     setTimeout(() => {
         cur_card = next_card;
         setCard();
-        highbtn.disabled = false;
-        lowbtn.disabled = false;
+        highbtn.disabled = (cur_card.value === 14);
+        lowbtn.disabled = (cur_card.value === 2);
     }, 700)
 
 }
@@ -54,3 +50,4 @@ function cashOut() {
     streak = 0;
     document.getElementById("streak").textContent = streak;
 }
+
