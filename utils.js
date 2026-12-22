@@ -5,15 +5,6 @@ function printinfo() { // 화면에 현재 정보(판돈, 금고, 연승, 배율
     else {
         cashoutbtn.disabled = false;
     }
-
-    if (streak <= 5) { // 연승에 따른 배율 계산
-        multi = multiplier[streak];
-        document.getElementById("multiplier").textContent = multi;
-    }
-    else if (streak > 5) {
-        multi = multiplier[M(streak)];
-        document.getElementById("multiplier").textContent = multi;
-    }
     
     document.getElementById("pot").textContent = pot;
     document.getElementById("vault").textContent = vault;
@@ -32,8 +23,34 @@ function setCard() { // 다음 카드로 현재 카드를 바꾸고, 다음 카�
     document.getElementById("cur_card").textContent = cur_card.pattern + cur_card.number;
     document.getElementById("next_card").textContent = "?";
     document.getElementById("result").textContent = "결과: ";
+    highbtn.disabled = (cur_card.value === 14);
+    lowbtn.disabled = (cur_card.value === 2);
 }
 
 function M(s) {
     return 10 + 5 * (s - 5);
+}
+
+function calcmulti(s) { // 연승에 따른 배율 계산
+    if (s <= 5) {
+       return multiplier[s]
+    }
+    else {
+        return M(s);
+    }
+}
+
+function getDifferent(r, choice) {
+    const r = cur_card.value;
+}
+
+if (choice === "high") {
+    let p = (14 - r)/12
+}
+
+function cashOut() {
+    vault += pot - BASE;
+    pot = BASE;
+    streak = 0;
+    printinfo();
 }
