@@ -20,8 +20,8 @@
     <div>현재 카드: <span id="cur_card">♠7</span></div>
     <div>다음 카드: <span id="next_card">?</span></div>
     <p>결과: <span id="result"></span></p>
-    <button id="highbtn" onclick="guessCard('high')">HIGH</button>
     <button id="lowbtn" onclick="guessCard('low')">LOW</button>
+    <button id="highbtn" onclick="guessCard('high')">HIGH</button>
     <button id="cashoutbtn" onclick="cashOut()">CASH OUT</button>
   </div>  
     <div id="resultScreen" hidden>
@@ -31,7 +31,8 @@
       <p>등급: <span id="finalGrade"></span></p>
       <p>최대 콤보: <span id="finalMaxStreak"></span></p>
     </div>
-    <script src="utils.js"></script>
-    <script src="script.js"></script>
+    <script src="js/calc.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
   </body>
 </html>
