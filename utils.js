@@ -100,6 +100,7 @@ function endgame() {
     document.getElementById("finalMaxStreak").textContent = maxStreak;
     document.getElementById("resultScreen").hidden = false;
     document.getElementById("result").textContent = "FINAL SCORE: " + vault;
+    sendScore();
 }
 
 function disHLbtn() {
@@ -134,4 +135,22 @@ function startGame() {
         startTime = Date.now();
         timer = setInterval(tick, 10);
     }
+}
+
+function sendScore() {
+    const data = {
+        studentId: studentId,
+        studentName: studentName,
+        score: vault,
+        grade: getGrade(vault),
+        maxStreak: maxStreak
+    };
+
+    console.log("보낼 데이터", data);
+
+    fetch("/api/score", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+});
 }
