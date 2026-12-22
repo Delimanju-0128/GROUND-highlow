@@ -1,3 +1,5 @@
+// 게임 상태, 진행 흐름, 타이머, 키보드, 점수 전송
+
 let studentId = "";
 let studentName = "";
 
@@ -50,7 +52,7 @@ function guessCard(choice) {
         pot += calcGain(streak, d);
         streak++;
         
-        if (streak > maxStreak) {
+        if (streak > maxStreak) { // 최대 콤보
             maxStreak = streak;
         }
 
@@ -82,7 +84,7 @@ function cashOut() { // CASH OUT 시 금고에 수익 저장 및 상태 초기�
     printinfo();
 }
 
-function tick() {
+function tick() { // 타이머 작동
     let elapsed = (Date.now() - startTime) / 1000;
     timeLeft = 30 - elapsed;
 
@@ -107,7 +109,7 @@ function endgame() {
     sendScore();
 }
 
-function sendScore() {
+function sendScore() { // 서버에 결과 전송
     const data = {
         studentId: studentId,
         studentName: studentName,
@@ -127,7 +129,7 @@ function sendScore() {
 
 printinfo();
 
-document.addEventListener("keydown", (e) => {
+document.addEventListener("keydown", (e) => { // 키보드 제어
     if (document.getElementById("gameScreen").hidden || gameOver) return;
     
     if (e.key === "ArrowLeft") {

@@ -1,14 +1,16 @@
+// 화면 표시 및 버튼 제어
+
 function printinfo() { // 화면에 현재 정보(판돈, 금고, 연승, 배율) 표시
     if (gameOver) return;
 
-    if (streak === 0) { //CASH OUT 버튼 활성화 여부
+    if (streak === 0) { // CASH OUT 버튼 활성화 여부
         cashoutbtn.disabled = true;
     }
     else {
         cashoutbtn.disabled = false;
     }
 
-    multi = calcmulti(streak);
+    multi = calcmulti(streak); // 배율 계산
     
     document.getElementById("pot").textContent = pot;
     document.getElementById("vault").textContent = vault;
@@ -33,7 +35,7 @@ function setCard() { // 다음 카드로 현재 카드를 바꾸고, 다음 카�
     lowbtn.disabled = (cur_card.value === 2);
 }
 
-function disHLbtn() {
+function disHLbtn() { // 예측 버튼 비활성화
     highbtn.disabled = true; 
     lowbtn.disabled = true;
 }
