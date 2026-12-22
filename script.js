@@ -59,3 +59,20 @@ function guessCard(choice) {
 }
 
 printinfo();
+
+document.addEventListener("keydown", (e) => {
+    if (document.getElementById("gameScreen").hidden || gameOver) return;
+    
+    if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        lowbtn.click();
+    }
+    else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        highbtn.click();
+    }
+    else if (e.key === " ") {
+        e.preventDefault();
+        cashoutbtn.click();
+    }
+});
