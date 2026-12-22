@@ -94,6 +94,7 @@ function endgame() {
     clearInterval(timer);
     disHLbtn();
     cashoutbtn.disabled = true;
+    document.getElementById("finalName").textContent = studentName;
     document.getElementById("finalScore").textContent = vault;
     document.getElementById("finalGrade").textContent = getGrade(vault);
     document.getElementById("finalMaxStreak").textContent = maxStreak;
@@ -117,4 +118,20 @@ function getGrade(s) {
     if (s >= 200) return 3;
     if (s >= 1) return 2;
     return 1; 
+}
+
+function startGame() {
+    studentId = document.getElementById("studentId").value.trim();
+    studentName = document.getElementById("studentName").value.trim();
+
+    if (studentId === "" || studentName === "") {
+        document.getElementById("startMsg").textContent = "학번과 이름을 입력하세요";
+        return;
+    }
+    else {
+        document.getElementById("startScreen").hidden = true;
+        document.getElementById("gameScreen").hidden = false;
+        startTime = Date.now();
+        timer = setInterval(tick, 10);
+    }
 }

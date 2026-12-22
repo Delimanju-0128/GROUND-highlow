@@ -5,6 +5,13 @@
     <title>GROUND High-Low</title>
   </head>
   <body>
+    <div id="startScreen">
+      <input id="studentId" placeholder="학번">
+      <input id="studentName" placeholder="이름">
+      <button onclick="startGame()">START</button>
+      <p id="startMsg"></p>
+    </div>
+  <div id="gameScreen" hidden>
     <p>time: <span id="time">30.00</span></p>
     <p>판돈: <span id="pot">100</span></p>
     <p>금고: <span id="vault">0</span></p>
@@ -16,8 +23,10 @@
     <button id="highbtn" onclick="guessCard('high')">HIGH</button>
     <button id="lowbtn" onclick="guessCard('low')">LOW</button>
     <button id="cashoutbtn" onclick="cashOut()">CASH OUT</button>
+  </div>  
     <div id="resultScreen" hidden>
       <h2>GAME OVER</h2>
+      <p>이름: <span id="finalName"></span></p>
       <p>최종 점수: <span id="finalScore"></span></p>
       <p>등급: <span id="finalGrade"></span></p>
       <p>최대 콤보: <span id="finalMaxStreak"></span></p>

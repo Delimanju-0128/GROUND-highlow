@@ -3,11 +3,15 @@ let pot = BASE;
 let vault = 0;
 let streak = 0;
 let cur_card = { value: 7, pattern: "♠" , number: "7" };
+
 let timeLeft = 30;
 let timer;
 let startTime;
 let gameOver = false;
 let maxStreak = 0;
+
+let studentId = "";
+let studentName = "";
 
 const numbers = ["", "", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
 const pattern = ["♠", "♥", "♦", "♣"];
@@ -53,8 +57,5 @@ function guessCard(choice) {
 
     printinfo();
 }
-
-startTime = Date.now();
-timer = setInterval(tick, 10);
 
 printinfo();
