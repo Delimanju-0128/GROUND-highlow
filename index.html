@@ -8,14 +8,20 @@
     <p>time: <span id="time">30.00</span></p>
     <p>판돈: <span id="pot">100</span></p>
     <p>금고: <span id="vault">0</span></p>
-    <p>연승: <span id="streak">0</span></p>
+    <p>콤보: <span id="streak">0</span></p>
     <p>배율: <span id="multiplier">1</span></p>
     <div>현재 카드: <span id="cur_card">♠7</span></div>
     <div>다음 카드: <span id="next_card">?</span></div>
-    <p id="result">결과: </p>
+    <p>결과: <span id="result"></span></p>
     <button id="highbtn" onclick="guessCard('high')">HIGH</button>
     <button id="lowbtn" onclick="guessCard('low')">LOW</button>
     <button id="cashoutbtn" onclick="cashOut()">CASH OUT</button>
+    <div id="resultScreen" hidden>
+      <h2>GAME OVER</h2>
+      <p>최종 점수: <span id="finalScore"></span></p>
+      <p>등급: <span id="finalGrade"></span></p>
+      <p>최대 콤보: <span id="finalMaxStreak"></span></p>
+    </div>
     <script src="utils.js"></script>
     <script src="script.js"></script>
   </body>

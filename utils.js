@@ -1,4 +1,6 @@
 function printinfo() { // 화면에 현재 정보(판돈, 금고, 연승, 배율) 표시
+    if (gameOver) return;
+
     if (streak === 0) { //CASH OUT 버튼 활성화 여부
         cashoutbtn.disabled = true;
     }
@@ -22,9 +24,11 @@ function printnext_Card() { // 다음 카드를 무작위 선택, 화면에 표�
 }
 
 function setCard() { // 다음 카드로 현재 카드를 바꾸고, 다음 카드를 ?로 초기화
+    if (gameOver) return;
+    
     document.getElementById("cur_card").textContent = cur_card.pattern + cur_card.number;
     document.getElementById("next_card").textContent = "?";
-    document.getElementById("result").textContent = "결과: ";
+    document.getElementById("result").textContent = "";
     highbtn.disabled = (cur_card.value === 14);
     lowbtn.disabled = (cur_card.value === 2);
 }
@@ -67,8 +71,50 @@ function calcGain(s, d) { // 예측 성공 시 얻는 금액 계산
 }
 
 function cashOut() { // CASH OUT 시 금고에 수익 저장 및 상태 초기화
+    if (gameOver) return;
     vault += pot - BASE;
     pot = BASE;
     streak = 0;
     printinfo();
+}
+
+function tick() {
+    let elapsed = (Date.now() - startTime) / 1000;
+    timeLeft = 30 - elapsed;
+
+    if (timeLeft <= 0) {
+        timeLeft = 0;
+        endgame();
+    }
+    document.getElementById("time").textContent = timeLeft.toFixed(2);
+}
+
+function endgame() {
+    gameOver = true;
+    clearInterval(timer);
+    disHLbtn();
+    cashoutbtn.disabled = true;
+    document.getElementById("finalScore").textContent = vault;
+    document.getElementById("finalGrade").textContent = getGrade(vault);
+    document.getElementById("finalMaxStreak").textContent = maxStreak;
+    document.getElementById("resultScreen").hidden = false;
+    document.getElementById("result").textContent = "FINAL SCORE: " + vault;
+}
+
+function disHLbtn() {
+    highbtn.disabled = true; 
+    lowbtn.disabled = true;
+}
+
+function getGrade(s) {
+    if (s >= 2000) return 10;
+    if (s >= 1600) return 9;
+    if (s >= 1300) return 8;
+    if (s >= 1000) return 7;
+    if (s >= 800) return 6;
+    if (s >= 600) return 5;
+    if (s >= 400) return 4;
+    if (s >= 200) return 3;
+    if (s >= 1) return 2;
+    return 1; 
 }
