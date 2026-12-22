@@ -20,6 +20,8 @@ function guessCard(choice) {
     
     if ((choice === "high" && cur_card.value < next_card.value) || (choice === "low" && cur_card.value > next_card.value)) { //예측 성공 여부 판정
         document.getElementById("result").textContent = "결과: " + "CORRECT";
+        let d = getDifficulty(cur_card.value, choice);
+        pot += calcGain(streak, d);
         streak++;
     }
     else if (cur_card.value === next_card.value) {
@@ -31,7 +33,7 @@ function guessCard(choice) {
         pot = BASE;
     }
 
-    highbtn.disabled = true;
+    highbtn.disabled = true; 
     lowbtn.disabled = true;
 
     setTimeout(() => { // 0.7초 후에 다음 카드로 현재 카드를 바꾸고, 다음 카드를 ?로 초기화
@@ -39,7 +41,7 @@ function guessCard(choice) {
         setCard();
     }, 700)
 
-     printinfo();
+    printinfo();
 }
 
 printinfo();
